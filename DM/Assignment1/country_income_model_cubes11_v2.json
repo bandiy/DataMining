@@ -1,0 +1,84 @@
+{
+  "dimensions": [
+    {
+      "name": "region",
+      "levels": [
+        {
+          "name": "region",
+          "attributes": [
+            "region"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "age",
+      "levels": [
+        {
+          "name": "age",
+          "attributes": [
+            "age"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "online_shopper",
+      "levels": [
+        {
+          "name": "online_shopper",
+          "attributes": [
+            "online_shopper"
+          ]
+        }
+      ]
+    }
+  ],
+  "cubes": [
+    {
+      "name": "country_income",
+      "label": "Country Income",
+      "fact": "country_income",
+      "dimensions": [
+        "region",
+        "age",
+        "online_shopper"
+      ],
+      "measures": [
+        "income"
+      ],
+      "aggregates": [
+        {
+          "name": "income_sum",
+          "measure": "income",
+          "function": "sum"
+        },
+        {
+          "name": "income_avg",
+          "measure": "income",
+          "function": "avg"
+        },
+        {
+          "name": "income_min",
+          "measure": "income",
+          "function": "min"
+        },
+        {
+          "name": "income_max",
+          "measure": "income",
+          "function": "max"
+        },
+        {
+          "name": "row_count",
+          "function": "count"
+        }
+      ],
+      "mappings": {
+        "region": "region",
+        "age": "age",
+        "online_shopper": "online_shopper",
+        "income": "income"
+      }
+    }
+  ]
+}
